@@ -1,0 +1,8 @@
+# Test-only overlay: serve the original full-stack React application.
+# Layer this after docker-compose.tunnel-test.yml to retain its isolated
+# localhost binding, private backend/database, and existing test volumes.
+services:
+  frontend:
+    build:
+      args:
+        VITE_COMMUNITY_MODE: fullstack

@@ -1,0 +1,3 @@
+package com.focalmedia.domain;
+import jakarta.persistence.*;import java.time.Instant;import java.util.UUID;
+@Entity @Table(name="game_sessions",indexes=@Index(name="idx_game_player_time",columnList="playerOne,createdAt")) public class GameSession {@Id @GeneratedValue(strategy=GenerationType.UUID) public UUID id;@Column(nullable=false,length=32) public String gameKey;@Column(nullable=false) public UUID playerOne;public UUID playerTwo;@Column(nullable=false,columnDefinition="json") public String stateJson="{}";@Column(nullable=false,length=24) public String status="ACTIVE";@Column(nullable=false) public Instant createdAt=Instant.now();@Column(nullable=false) public Instant updatedAt=Instant.now();}

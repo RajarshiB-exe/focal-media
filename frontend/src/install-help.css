@@ -1,0 +1,15 @@
+.install-help-trigger{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--sub);font-size:10px;white-space:nowrap;transition:.18s}
+.install-help-trigger:hover{border-color:var(--accent);color:var(--accent)}
+.install-help-backdrop{position:fixed;z-index:40;inset:0;display:grid;place-items:center;padding:18px;background:#050509b5;backdrop-filter:blur(5px)}
+.install-help-dialog{position:relative;width:min(390px,100%);padding:26px;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);animation:install-help-in .16s ease-out}
+.install-help-close{position:absolute;top:12px;right:12px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--muted)}
+.install-help-close:hover{background:var(--surface2);color:var(--text)}
+.install-help-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:var(--accent-soft);color:var(--accent)}
+.install-help-dialog>.eyebrow{margin:16px 0 6px;color:var(--muted);font-size:9px;letter-spacing:1.1px}
+.install-help-dialog h2{margin:0 34px 12px 0;font:700 19px Manrope,sans-serif;color:var(--text)}
+.install-help-dialog ol{padding-left:20px;margin:0;color:var(--sub);font-size:12px;line-height:1.55}
+.install-help-dialog li{padding:5px 0 5px 3px}
+.install-help-note{margin:13px 0 17px;color:var(--muted);font-size:10px;line-height:1.5}
+.install-help-dialog button:focus-visible,.install-help-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@keyframes install-help-in{from{opacity:0;transform:translateY(5px) scale(.99)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.install-help-dialog{animation:none}}

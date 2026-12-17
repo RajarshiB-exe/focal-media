@@ -1,0 +1,13 @@
+.emoji-control{position:relative;display:flex;align-items:center;flex:none}
+.emoji-trigger[aria-expanded="true"]{color:var(--accent);background:var(--accent-soft)}
+.emoji-picker{position:absolute;z-index:30;right:0;bottom:calc(100% + 10px);width:286px;max-width:calc(100vw - 30px);padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);animation:emoji-picker-in .14s ease-out}
+.emoji-picker-heading{display:flex;align-items:center;justify-content:space-between;padding:0 2px 8px;color:var(--text);font-size:11px}
+.emoji-picker-heading button{width:28px;height:28px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:20px;line-height:1}
+.emoji-picker-heading button:hover{background:var(--surface2);color:var(--text)}
+.emoji-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}
+.emoji-grid button{display:grid;place-items:center;min-width:0;min-height:31px;padding:0;border:0;border-radius:6px;background:transparent;font-size:19px;line-height:1}
+.emoji-grid button:hover,.emoji-grid button:focus-visible{outline:none;background:var(--surface3);transform:scale(1.08)}
+.emoji-picker button:focus-visible,.emoji-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes emoji-picker-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:420px){.emoji-picker{right:-44px;width:278px}.dm-compose .emoji-picker{right:-56px}}
+@media(prefers-reduced-motion:reduce){.emoji-picker{animation:none}.emoji-grid button{transition:none}}

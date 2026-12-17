@@ -1,0 +1,36 @@
+spring:
+  application.name: focal-media-api
+  mail:
+    host: ${MAIL_HOST:}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties.mail.smtp.auth: ${MAIL_AUTH:false}
+    properties.mail.smtp.starttls.enable: ${MAIL_STARTTLS:false}
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/focal_media?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USER:focal}
+    password: ${DB_PASSWORD:focal_dev}
+  jpa:
+    hibernate.ddl-auto: validate
+    open-in-view: false
+  flyway.enabled: true
+  servlet:
+    multipart:
+      max-file-size: 11MB
+      max-request-size: 12MB
+server:
+  port: ${PORT:8080}
+  servlet.session.cookie:
+    http-only: true
+    secure: ${COOKIE_SECURE:false}
+    same-site: lax
+app:
+  frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+  group-timezone: ${GROUP_TIMEZONE:Asia/Kolkata}
+  payment-required: ${PAYMENT_REQUIRED:false}
+  storage-path: ${STORAGE_PATH:/tmp/focal-media}
+  storage.provider: ${STORAGE_PROVIDER:local}
+  snap-expiration-days: ${SNAP_EXPIRATION_DAYS:0}
+  expose-verification-link: ${EXPOSE_VERIFICATION_LINK:false}
+  mail-from: ${MAIL_FROM:Focal Media <noreply@localhost>}
+  registration-fee-paise: ${REGISTRATION_FEE_PAISE:0}

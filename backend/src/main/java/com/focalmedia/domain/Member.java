@@ -1,0 +1,3 @@
+package com.focalmedia.domain;
+import jakarta.persistence.*;import java.time.Instant;import java.util.UUID;
+@Entity @Table(name="members") public class Member {@Id @GeneratedValue(strategy=GenerationType.UUID) public UUID id;@Column(nullable=false,unique=true,length=190) public String email;@Column(nullable=false,unique=true,length=32) public String username;@Column(nullable=false) public String passwordHash;@Column(nullable=false,length=80) public String displayName;@Column(nullable=false,length=24) public String role="MEMBER";@Column(nullable=false,length=24) public String status="PENDING";@Column(nullable=false) public boolean emailVerified=false;public String bio;public String avatarKey;@Column(nullable=false) public Instant createdAt=Instant.now();}
